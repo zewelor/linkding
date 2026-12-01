@@ -13,6 +13,9 @@ fmt-check:
 vet:
     go vet ./...
 
+lint:
+    golangci-lint run ./...
+
 test:
     go test -count=1 -timeout=2m ./...
 
@@ -25,7 +28,7 @@ docker-build:
 test-docker:
     go test -count=1 -timeout=2m ./... -args -e2e-docker
 
-ci: fmt-check vet test build show_dockerignore docker-build test-docker
+ci: fmt-check vet lint test build show_dockerignore docker-build test-docker
 
 # Use Docker's own context filtering so `!` rules are evaluated correctly.
 show_dockerignore:

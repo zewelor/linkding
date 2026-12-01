@@ -157,6 +157,8 @@ Configuration requires an absolute HTTP/HTTPS instance URL without credentials, 
 
 ## Verification
 
+Run `mise install` followed by `mise exec -- just ci` to use the golangci-lint version pinned in `.tool-versions`, or put that exact official release on `PATH`.
+
 ```sh
 just test                # binary over stdio + local API fixture
 just docker-build
