@@ -4,7 +4,7 @@ A minimal local CLI and MCP server for one existing Linkding instance: search ac
 
 ## Getting started
 
-Requires Go 1.27.1. `just` provides convenient shortcuts; `go build -o bin/linkding .` also builds the binary directly.
+Requires Go (see [`go.mod`](go.mod)). `just` provides convenient shortcuts (`just test`, `just ci`); `go build -o bin/linkding .` also builds the binary directly.
 
 ```sh
 just build
@@ -76,7 +76,11 @@ docker run --rm -i --pull=always \
 
 Use `-i` without `-t`. The image contains a static binary, its embedded CLI guide, CA certificates, and user `65532:65532`. It defaults to `mcp`; append arguments after the image name to use CLI, for example `bookmarks list --query '#go' --json`. The Linkding instance must be reachable from the container.
 
-CI runs on pull requests and pushes to `main`. After CI passes, pushes to `main` publish the exact image tested by E2E as `latest`; the publishing job verifies that the image IDs match. This includes test-only and documentation-only pushes. Currently, Linux/amd64 is supported. `--pull=always` downloads the current image at every launch and requires GHCR to be available. For local development, use `just docker-build` (tag `linkding:e2e`).
+Successful pushes to `main` that change an image input and manual CI runs on
+`main` publish a multi-arch image (`linux/amd64`, `linux/arm64`) as `latest`
+and `<full commit SHA>`. The workflow summary records the published digest.
+`--pull=always` downloads the current image at every launch and requires GHCR
+to be available. For local development, use `just docker-build` (tag `linkding:e2e`).
 
 The container has no writable filesystem, additional capabilities, exposed ports, or host mounts. Docker's default seccomp/AppArmor filters apply where supported by the host. No additional CPU, memory, process, or ulimit restrictions are configured. Docker log persistence is disabled. Network access is required for Linkding's API; a regular bridge network does not restrict outbound access to a single domain.
 
@@ -201,6 +205,6 @@ The skill can also be installed independently from `plugins/linkding/skills/link
 
 The executable, Go module, repository URLs, image references, and build tags now use `linkding`. Native MCP clients must change their executable path and add `args = ["mcp"]`; bare native invocation now prints help. Docker retains its default MCP behavior through `CMD ["mcp"]` and uses the new image reference. The four MCP tool names, environment variables, and API behavior stay the same.
 
-The GitHub repository is `zewelor/linkding`. Update an existing checkout's remote with `git remote set-url origin git@github.com:zewelor/linkding.git` and rename its directory to `linkding`; update any absolute client or local marketplace paths accordingly. GHCR publication uses `ghcr.io/zewelor/linkding` and is gated on pushes to `main`; it still transfers the tested image to a separate publishing job without rebuilding. Existing image tags remain available for clients that have not migrated.
+The GitHub repository is `zewelor/linkding`. Update an existing checkout's remote with `git remote set-url origin git@github.com:zewelor/linkding.git` and rename its directory to `linkding`; update any absolute client or local marketplace paths accordingly. GHCR publication uses `ghcr.io/zewelor/linkding` and is gated on pushes to `main`. Existing image tags remain available for clients that have not migrated.
 
 Official Linkding sources: [REST API](https://linkding.link/api/), [search syntax](https://linkding.link/search/), [source code](https://github.com/sissbruecker/linkding), and [releases](https://github.com/sissbruecker/linkding/releases). [AGENTS.md](AGENTS.md) describes source verification rules for agents.

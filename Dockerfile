@@ -1,4 +1,7 @@
-FROM golang:1.27.4-alpine3.24@sha256:0a5f7fe796599ff487605987432e7619ae45beeb2fba4c2ce0b907879932aebf AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine3.24@sha256:0a5f7fe796599ff487605987432e7619ae45beeb2fba4c2ce0b907879932aebf AS build
+
+ARG TARGETOS
+ARG TARGETARCH
 
 WORKDIR /src
 
@@ -7,7 +10,8 @@ RUN go mod download
 
 COPY main.go cli.go schema.go ./
 COPY docs/cli-core.md ./docs/cli-core.md
-RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/linkding .
+RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
+    go build -trimpath -ldflags="-s -w" -o /out/linkding .
 
 FROM scratch
 

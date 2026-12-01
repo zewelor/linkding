@@ -1,6 +1,9 @@
 default:
     @just --list
 
+fmt:
+    gofmt -w ./*.go
+
 fmt-check:
     #!/bin/sh
     set -eu
@@ -10,6 +13,9 @@ fmt-check:
         exit 1
     fi
 
+mod-check:
+    go mod tidy -diff
+
 vet:
     go vet ./...
 
@@ -17,7 +23,7 @@ lint:
     golangci-lint run ./...
 
 test:
-    go test -count=1 -timeout=2m ./...
+    go test -race -count=1 -timeout=2m ./...
 
 build:
     go build -trimpath -o bin/linkding .
@@ -28,7 +34,7 @@ docker-build:
 test-docker:
     go test -count=1 -timeout=2m ./... -args -e2e-docker
 
-ci: fmt-check vet lint test build show_dockerignore docker-build test-docker
+ci: fmt-check mod-check vet lint test build show_dockerignore docker-build test-docker
 
 # Use Docker's own context filtering so `!` rules are evaluated correctly.
 show_dockerignore:
