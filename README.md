@@ -78,7 +78,9 @@ Use `-i` without `-t`. The image contains a static binary, its embedded CLI guid
 
 Successful pushes to `main` that change an image input and manual CI runs on
 `main` publish a multi-arch image (`linux/amd64`, `linux/arm64`) as `latest`
-and `<full commit SHA>`. The workflow summary records the published digest.
+and `<full commit SHA>`. CI runs the Docker E2E suite on each native architecture
+from one OCI archive and publishes that archive with its digest preserved.
+The workflow summary records the published digest.
 `--pull=always` downloads the current image at every launch and requires GHCR
 to be available. For local development, use `just docker-build` (tag `linkding:e2e`).
 

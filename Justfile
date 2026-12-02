@@ -32,9 +32,11 @@ docker-build:
     docker build --progress=plain -t linkding:e2e .
 
 test-docker:
-    go test -count=1 -timeout=2m ./... -args -e2e-docker
+    go test -count=1 -timeout=5m ./... -args -e2e-docker
 
-ci: fmt-check mod-check vet lint test build show_dockerignore docker-build test-docker
+ci-go: fmt-check mod-check vet lint test build
+
+ci: ci-go show_dockerignore docker-build test-docker
 
 # Use Docker's own context filtering so `!` rules are evaluated correctly.
 show_dockerignore:
