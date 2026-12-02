@@ -210,3 +210,5 @@ The executable, Go module, repository URLs, image references, and build tags now
 The GitHub repository is `zewelor/linkding`. Update an existing checkout's remote with `git remote set-url origin git@github.com:zewelor/linkding.git` and rename its directory to `linkding`; update any absolute client or local marketplace paths accordingly. GHCR publication uses `ghcr.io/zewelor/linkding` and is gated on pushes to `main`. Existing image tags remain available for clients that have not migrated.
 
 Official Linkding sources: [REST API](https://linkding.link/api/), [search syntax](https://linkding.link/search/), [source code](https://github.com/sissbruecker/linkding), and [releases](https://github.com/sissbruecker/linkding/releases). [AGENTS.md](AGENTS.md) describes source verification rules for agents.
+
+<!-- MCA-222: documentation-only verification probe. -->
