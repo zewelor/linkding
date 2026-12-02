@@ -1,3 +1,4 @@
+# When adding a build input, also include it in the CI image filter.
 *
 !go.mod
 !go.sum
