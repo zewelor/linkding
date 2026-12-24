@@ -62,7 +62,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends just
           just --version
-      - uses: immanuwell/dockerfile-roast@08a71c7dfff654840e1abfac46cd7ef47415f179 # 1.9.0
+      - uses: immanuwell/dockerfile-roast@84a53b9be7c5ca1e13534cb601f8edc4077fb7ef # 1.10.0
         with:
           image-tag: 1.7.0@sha256:4f31be49f26804c0a2f8a0ab0ae578719e30376323e8fd5951c6dcc79a478b40
       - run: just ci-go
